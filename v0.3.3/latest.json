@@ -1,0 +1,22 @@
+{
+  "app": "FrameORec",
+  "packages": {
+    "arm64": {
+      "name": "FrameORec-SteamFrame-arm64.pyz",
+      "sha256": "8763d83ae4803e5cdd1db9ffa71b4237d7819adb326990351a963fa2771d496e",
+      "size": 1058275
+    },
+    "i686": {
+      "name": "FrameORec-Linux-i686.pyz",
+      "sha256": "9c8c00b759c7d46a6f5f10a3476c09a2b247f897643e477543a0e5b3287a867b",
+      "size": 1519285
+    },
+    "x64": {
+      "name": "FrameORec-Linux-x64.pyz",
+      "sha256": "60553f3ed4c49a6314556be568cece277304e80ad2d1ef4f1f86178481e077f1",
+      "size": 1480048
+    }
+  },
+  "schema": 1,
+  "version": "0.3.3"
+}

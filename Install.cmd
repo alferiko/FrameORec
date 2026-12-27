@@ -2,14 +2,14 @@
 setlocal EnableExtensions DisableDelayedExpansion
 title FrameORec - Steam Frame
 pushd "%~dp0" || exit /b 1
-set "payload=%CD%\v0.3.2\FrameORec-SteamFrame-arm64.pyz"
+set "payload=%CD%\v0.3.3\FrameORec-SteamFrame-arm64.pyz"
 echo FrameORec   /   Steam Frame
 echo.
 echo Start SteamVR and finish any recording before installing.
 echo SSH must be enabled on the headset. No administrator access needed.
 echo.
 where ssh.exe >nul 2>nul || goto :nossh
-powershell.exe -NoProfile -Command "try { $sum = [Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:payload)); if ([BitConverter]::ToString($sum).Replace('-','') -ne '6d0ed0fd31452918d0c3bdf19654b525b08f356c6d9aceaa3a0d844c076ca625') { exit 1 } } catch { exit 1 }"
+powershell.exe -NoProfile -Command "try { $sum = [Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:payload)); if ([BitConverter]::ToString($sum).Replace('-','') -ne '8763d83ae4803e5cdd1db9ffa71b4237d7819adb326990351a963fa2771d496e') { exit 1 } } catch { exit 1 }"
 if errorlevel 1 goto :corrupt
 set "target=steamos@frame"
 set /p "target=SSH user@host or saved alias [steamos@frame]: "
