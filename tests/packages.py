@@ -37,8 +37,14 @@ class PackageTests(unittest.TestCase):
             code = '''
                 #include <cstdio>
                 #include <cstring>
+                #include <cerrno>
+                #include <sys/wait.h>
                 int main(int argc, char **argv) {
                     if(argc==2 && !strcmp(argv[1],"--self-test")) return FAIL_TEST;
+                    if(argc==2 && !strcmp(argv[1],"--left")) {
+                        // Only the recorder's own workers may be children after exec.
+                        if(waitpid(-1, nullptr, WNOHANG) != -1 || errno != ECHILD) return 7;
+                    }
                     puts("FrameORec NUMBER");
                     return 0;
                 }'''.replace("NUMBER", ver).replace("FAIL_TEST", "1" if ver == "0.2.0" else "0")
@@ -68,7 +74,7 @@ class PackageTests(unittest.TestCase):
 
     def invoke(self, *args, ok=True):
         result = sp.run(args, capture_output=True, timeout=30, text=True)
-        self.assertEqual(result.returncode == 0, ok, result.stderr + result.stdout)
+        self.assertEqual(result.returncode == 0, ok, f"exit {result.returncode}: {result.stderr}{result.stdout}")
         return result.stdout.strip()
 
     def install(self, path=None, **kw):

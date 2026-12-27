@@ -29,7 +29,7 @@ python3 FrameORec-SteamFrame-arm64.pyz
 
 Restart SteamVR. Add `--no-register` to install without registering the overlay. If SteamVR was unavailable, start it and retry registration with `~/.local/share/FrameORec/frameorec --autostart on`.
 
-> Version **0.3.0** is in `releases/v0.3.0/` on a separate branch of this repository. If you only have `main`, [check out the release branch](docs/RELEASES.md) or build from source below.
+> Version **0.3.1** is in `releases/v0.3.1/` on a separate branch of this repository. If you only have `main`, [check out the release branch](docs/RELEASES.md) or build from source below.
 
 ## First recording
 

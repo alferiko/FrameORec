@@ -278,8 +278,22 @@ def auto_check():
         return
     STAMP.touch()
     with (ROOT / "update.log").open("wb") as log:
-        sp.Popen([sys.executable, "-I", str(BIN), "--background"], start_new_session=True,
-                 stdin=sp.DEVNULL, stdout=log, stderr=log, close_fds=True)
+        # The launcher execs the native overlay, which only waits for capture
+        # workers. Reap an intermediate process here so the update checker
+        # can finish independently, even during a long SteamVR session.
+        child = os.fork()
+        if child == 0:
+            try:
+                sp.Popen([sys.executable, "-I", str(BIN), "--background"],
+                         start_new_session=True, stdin=sp.DEVNULL, stdout=log,
+                         stderr=log, close_fds=True)
+            except BaseException:
+                os._exit(1)
+            os._exit(0)
+        _, status = os.waitpid(child, 0)
+        if status:
+            STAMP.unlink(missing_ok=True)
+            log.write(b"Unable to start update check\n")
 
 
 def dependencies():

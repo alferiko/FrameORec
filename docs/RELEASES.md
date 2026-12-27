@@ -2,13 +2,21 @@
 
 [Русский README](../README.md) · [English README](../README.en.md)
 
+## 0.3.1
+
+После фоновой проверки обновлений в процессе оверлея больше не остаётся завершившийся дочерний процесс. Проверка по-прежнему выполняется без ожидания загрузки при запуске SteamVR.
+
+The launcher now detaches its update check before starting the overlay. A completed check no longer leaves a zombie process in the SteamVR session. Downloads still run in the background.
+
 ## 0.3.0
 
 Первый отдельный выпуск FrameORec. Включает панель SteamVR, управление с запястья, калибровку предплечья, запись всего зеркала и интерфейс RU/EN/DE. Исправлены пустые файлы после быстрой отмены и слишком короткие интервалы последних кадров Iris. В этом выпуске добавлены установка без root, подписанный канал обновлений и откат.
 
 First standalone FrameORec release. Includes the SteamVR dashboard, wrist controls, forearm calibration, full-mirror recording and RU/EN/DE UI. Fixes empty files after early cancellation and compressed final frame intervals on Iris. Adds per-user installation, signed updates and rollback.
 
-| Файл в `releases/v0.3.0` · Release file | Применение · Use |
+## Пакеты · Packages
+
+| Файл в `releases/v0.3.1` · Release file | Применение · Use |
 | --- | --- |
 | `FrameORec-Install-from-Windows.zip` | Распакуйте и запустите `Install.cmd` на ПК · Extract and run `Install.cmd` on the PC |
 | `FrameORec-SteamFrame-arm64.pyz` | Steam Frame, Linux ARM64 |
@@ -19,12 +27,12 @@ First standalone FrameORec release. Includes the SteamVR dashboard, wrist contro
 
 ## Локальный репозиторий · Local repository
 
-Ветка `main` содержит исходники. Тег `v0.3.0` указывает на их точную версию. Ветка `releases` хранит установщики, по папке на выпуск, и указатель на последнюю версию. Если папка `releases` уже есть рядом с README, повторно подключать её не нужно. Для восстановления из полного файла Git bundle выполните команды ниже.
+Ветка `main` содержит исходники. Тег `v0.3.1` указывает на их точную версию. Ветка `releases` хранит установщики, по папке на выпуск, и указатель на последнюю версию. Если папка `releases` уже есть рядом с README, повторно подключать её не нужно. Для восстановления из полного файла Git bundle выполните команды ниже.
 
-The `main` branch holds source code. Tag `v0.3.0` identifies the source used for this release. The separate `releases` branch contains installers, versioned directories and the current index. Skip this step if `releases` is already checked out next to the README. To restore from the complete Git bundle, run the following.
+The `main` branch holds source code. Tag `v0.3.1` identifies the source used for this release. The separate `releases` branch contains installers, versioned directories and the current index. Skip this step if `releases` is already checked out next to the README. To restore from the complete Git bundle, run the following.
 
 ```sh
-git clone -b main FrameORec-0.3.0.bundle FrameORec
+git clone -b main FrameORec-0.3.1.bundle FrameORec
 cd FrameORec
 git worktree add -b releases releases origin/releases
 ```
@@ -45,12 +53,12 @@ To check the first package on Linux, run these commands from the source checkout
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey packaging/release.pub -rawin \
-  -in releases/v0.3.0/latest.json -sigfile releases/v0.3.0/latest.sig
-(cd releases/v0.3.0 && sha256sum -c SHA256SUMS)
+  -in releases/v0.3.1/latest.json -sigfile releases/v0.3.1/latest.sig
+(cd releases/v0.3.1 && sha256sum -c SHA256SUMS)
 python3 - <<'PY'
 import hashlib, json
 from pathlib import Path
-folder = Path("releases/v0.3.0")
+folder = Path("releases/v0.3.1")
 for item in json.loads((folder / "latest.json").read_bytes())["packages"].values():
     data = (folder / item["name"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != item["sha256"]:
