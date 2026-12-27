@@ -1,20 +1,28 @@
 # FrameORec · Установочные пакеты / Release packages
 
+[Скачать последнюю версию · Download the latest release](https://github.com/alferiko/FrameORec/releases/latest) · [Русский](https://github.com/alferiko/FrameORec/blob/main/README.md) · [English](https://github.com/alferiko/FrameORec/blob/main/README.en.md)
+
 **Steam Frame с компьютера Windows**
 
 1. Запустите SteamVR и завершите запись.
-2. Запустите [Install.cmd](Install.cmd). Нужен доступ по SSH. Нажмите Enter для `steamos@frame` или введите адрес гарнитуры.
+2. Скачайте и распакуйте [ZIP для Windows](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip). Запустите `Install.cmd` из распакованной папки. Нужен доступ по SSH. Нажмите Enter для `steamos@frame` или введите адрес гарнитуры.
 3. Перезапустите SteamVR и откройте **Steam → FrameORec**.
 
-Для установки на самом шлеме откройте папку нужной версии и выполните `python3 FrameORec-SteamFrame-arm64.pyz`. Чтобы включить локальные обновления, сохраните доступ шлема ко всей этой папке выпуска с `latest.json` и `latest.sig`. Отдельный ZIP можно перенести на другой ПК.
+На шлеме можно установить [пакет ARM64](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz) командой `python3 FrameORec-SteamFrame-arm64.pyz`. При первой установке из GitHub Releases обновления проверяются через GitHub. Для локального канала скопируйте всю ветку на доступный шлему диск и укажите путь к ней через `--source`.
 
 **Steam Frame from a Windows PC**
 
 1. Start SteamVR and finish any current recording.
-2. Run [Install.cmd](Install.cmd). SSH access is required. Press Enter for `steamos@frame` or enter the headset address.
+2. Download the [Windows ZIP](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip), extract everything and run `Install.cmd`. SSH access is required. Press Enter for `steamos@frame` or enter the headset address.
 3. Restart SteamVR and open **Steam → FrameORec**.
 
-To install directly on the headset, open a version folder and run `python3 FrameORec-SteamFrame-arm64.pyz`. Keep this release tree, including `latest.json` and `latest.sig`, accessible to the headset for local updates. The ZIP is a standalone Windows-to-headset installer.
+On the headset, install the [ARM64 package](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz) with `python3 FrameORec-SteamFrame-arm64.pyz`. New installs from GitHub Releases check GitHub for updates. To use a local channel, copy this entire branch to a drive accessible to the headset and set its path with `--source`.
+
+## 0.3.5
+
+[Windows → Steam Frame](v0.3.5/FrameORec-Install-from-Windows.zip) · [Steam Frame ARM64](v0.3.5/FrameORec-SteamFrame-arm64.pyz) · [Linux x64](v0.3.5/FrameORec-Linux-x64.pyz) · [Linux i686](v0.3.5/FrameORec-Linux-i686.pyz) · [SHA-256](v0.3.5/SHA256SUMS)
+
+Исходники / Source — `main` · `v0.3.5` · `2de533c0cba0ae750af5628579a759b6e5b528a2`
 
 ## 0.3.4
 
@@ -45,3 +53,7 @@ To install directly on the headset, open a version folder and run `python3 Frame
 [Windows → Steam Frame](v0.3.0/FrameORec-Install-from-Windows.zip) · [Steam Frame ARM64](v0.3.0/FrameORec-SteamFrame-arm64.pyz) · [Linux x64](v0.3.0/FrameORec-Linux-x64.pyz) · [Linux i686](v0.3.0/FrameORec-Linux-i686.pyz) · [SHA-256](v0.3.0/SHA256SUMS)
 
 Исходники / Source — `main` · `v0.3.0` · `9b67a549566eb76e2c1b699c9d96b5b801cc1ed2`
+
+---
+
+> При разработке использовался ИИ. · Developed with AI assistance.
