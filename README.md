@@ -16,6 +16,12 @@
 
 To install directly on the headset, open a version folder and run `python3 FrameORec-SteamFrame-arm64.pyz`. Keep this release tree, including `latest.json` and `latest.sig`, accessible to the headset for local updates. The ZIP is a standalone Windows-to-headset installer.
 
+## 0.3.1
+
+[Windows → Steam Frame](v0.3.1/FrameORec-Install-from-Windows.zip) · [Steam Frame ARM64](v0.3.1/FrameORec-SteamFrame-arm64.pyz) · [Linux x64](v0.3.1/FrameORec-Linux-x64.pyz) · [Linux i686](v0.3.1/FrameORec-Linux-i686.pyz) · [SHA-256](v0.3.1/SHA256SUMS)
+
+Исходники / Source — `main` · `v0.3.1` · `9d4be7f1a7948fe5c8386c55e204bb8abd52800f`
+
 ## 0.3.0
 
 [Windows → Steam Frame](v0.3.0/FrameORec-Install-from-Windows.zip) · [Steam Frame ARM64](v0.3.0/FrameORec-SteamFrame-arm64.pyz) · [Linux x64](v0.3.0/FrameORec-Linux-x64.pyz) · [Linux i686](v0.3.0/FrameORec-Linux-i686.pyz) · [SHA-256](v0.3.0/SHA256SUMS)

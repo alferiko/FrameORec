@@ -3,20 +3,20 @@
   "packages": {
     "arm64": {
       "name": "FrameORec-SteamFrame-arm64.pyz",
-      "sha256": "dd7aa8b616c1f132ccc81467a63c69caf648de73c513e23cd5eb4b6fea128772",
-      "size": 1057271
+      "sha256": "cffe6fd2a329af0b2206b6d209b931b1e146d2a0de7721547651535b85fdad93",
+      "size": 1057466
     },
     "i686": {
       "name": "FrameORec-Linux-i686.pyz",
-      "sha256": "fe04d75c9e94ad3590e49e058b5b0539a2284ac7349b6f0dcef80a89febe4abd",
-      "size": 1518022
+      "sha256": "dbe3fdb84786f4cd4dc25afd46bd2d12db25e659c91d3c480b89455d05330e8a",
+      "size": 1518217
     },
     "x64": {
       "name": "FrameORec-Linux-x64.pyz",
-      "sha256": "8393a7d9da3a59935fb80adbd8af91e0ccc79dcd8c5841a1de4ee88bfad81528",
-      "size": 1479346
+      "sha256": "1c27af256aa7bb18cee0b0c3732c8c37390b88596b2394410e10fb3e5ee40ca6",
+      "size": 1479539
     }
   },
   "schema": 1,
-  "version": "0.3.0"
+  "version": "0.3.1"
 }
