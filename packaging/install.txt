@@ -18,6 +18,10 @@ EN
 To install directly on the headset, open the extracted folder in a terminal.
 python3 FrameORec-SteamFrame-arm64.pyz
 
+Обновления / Updates     https://github.com/alferiko/FrameORec/releases/latest
+Источник / Source     ~/.local/share/FrameORec/frameorec --source
+Отключить / Disable     ~/.local/share/FrameORec/frameorec --source off
+
 Видео / Videos     ~/Videos/FrameORec
 Настройки / Settings     ~/.config/FrameORec
 Удаление / Uninstall     ~/.local/share/FrameORec/frameorec --uninstall

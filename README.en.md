@@ -1,8 +1,10 @@
-# FrameORec
+# <img src="recorder/ui/icon.png" width="36" height="36" alt=""> FrameORec
 
-[Русский](README.md) · **English** · [Release guide](docs/RELEASES.md)
+[Русский](README.md) · **English** · [Latest release](https://github.com/alferiko/FrameORec/releases/latest) · [Release guide](docs/RELEASES.md)
 
-Record SteamVR video on Steam Frame. Start recording from your wrist, toggle your microphone in a game and check free space at a glance. Use the Steam dashboard to change recording quality, output location and wrist fit. The interface supports English, Russian and German.
+**Record VR gameplay on Steam Frame from your wrist.** FrameORec is a SteamVR overlay that captures the full mirror on the headset, including game audio and an optional microphone. Start or stop recording, mute your mic and check free space without leaving the game. The interface supports English, Russian and German.
+
+**Download** · [Windows installer for Steam Frame](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip) · [Steam Frame ARM64 package](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz)
 
 <p align="center">
   <img src="docs/wrist-active-en.png" width="460" alt="Wrist panel during capture showing time, CPU load, temperature, free space, Stop and microphone controls">
@@ -13,7 +15,7 @@ Record SteamVR video on Steam Frame. Start recording from your wrist, toggle you
 ### From a Windows PC
 
 1. Wake the headset, start SteamVR and finish any current recording. The PC needs the Windows OpenSSH client and SSH access to the headset.
-2. Run **`releases\Install.cmd`**. If you have `FrameORec-Install-from-Windows.zip`, extract the entire ZIP and run **`Install.cmd`** in the extracted folder.
+2. [Download the Windows ZIP](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip), extract the entire archive and run **`Install.cmd`** from the extracted folder.
 3. Press Enter for `steamos@frame` or enter an address such as `steamos@192.0.2.10` with your headset's IP. A saved SSH alias works too.
 4. Restart SteamVR and open **Steam → FrameORec**. Look for the white F with a red dot.
 
@@ -21,7 +23,7 @@ The installer verifies the checksum, transfers the package over SSH and enables 
 
 ### Directly on the headset
 
-Copy `FrameORec-SteamFrame-arm64.pyz` to the headset, start SteamVR and run this command from the folder containing the package.
+Download [FrameORec-SteamFrame-arm64.pyz](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz) to the headset, start SteamVR and run this command from the folder containing the package.
 
 ```sh
 python3 FrameORec-SteamFrame-arm64.pyz
@@ -29,7 +31,7 @@ python3 FrameORec-SteamFrame-arm64.pyz
 
 Restart SteamVR. Add `--no-register` to install without registering the overlay. If SteamVR was unavailable, start it and retry registration with `~/.local/share/FrameORec/frameorec --autostart on`.
 
-> Version **0.3.4** is in `releases/v0.3.4/` on a separate branch of this repository. If you only have `main`, [check out the release branch](docs/RELEASES.md) or build from source below.
+[Linux x64 and i686 packages](https://github.com/alferiko/FrameORec/releases/latest) require a compatible SteamVR V4L2 mirror. See the [package guide](docs/RELEASES.md) for checksums and offline installation.
 
 ## First recording
 
@@ -56,15 +58,17 @@ Recording always starts manually. Hiding the wrist panel keeps recording active.
 
 ## Update and uninstall
 
-- **From Windows**, run `Install.cmd` from a newer release. Language and wrist calibration stay in `~/.config/FrameORec`. Videos stay in your chosen directory.
-- **For local updates**, make the `releases` directory accessible on the headset, for example on a mounted share. Installing directly from a full `releases/vX.Y.Z/` tree remembers that location. Otherwise set the headset-visible path below.
-- **A standalone package** works offline. Network checks stay disabled until a source is configured. With a source, the launcher checks in the background at most once a day on startup. It checks the Ed25519 signature, SHA-256, architecture and self-test before switching releases. The new version takes effect at next launch. An active recording continues with its original files.
+Fresh installs from [GitHub Releases](https://github.com/alferiko/FrameORec/releases/latest) check for updates in the background on launch, at most once a day. The launcher verifies the Ed25519 signature, SHA-256 and architecture and runs a self-test. A new version takes effect at the next launch. Recordings and preferences stay on your device.
+
+An existing installation keeps its update source. To switch from a local build to GitHub or check immediately, run these commands on the headset.
 
 ```sh
 app="$HOME/.local/share/FrameORec/frameorec"
-"$app" --source /path/to/releases
+"$app" --source alferiko/FrameORec
 "$app" --update
 ```
+
+You can also run `Install.cmd` from the latest ZIP. It preserves language and wrist calibration in `~/.config/FrameORec`. For [offline updates](docs/RELEASES.md), use a directory the headset can read.
 
 | Action | Command after defining `app` |
 | --- | --- |
@@ -91,3 +95,9 @@ build/native/frameorec --self-test
 Capture requires Python 3.9+, libyuv, FFmpeg with PulseAudio, AAC, libx264, the `fd` protocol and `setts` bitstream filter, FFprobe, `pactl` and `parec`. Iris requires `qcom-iris-encoder`, `v4l2-ctl` and `stdbuf`. Update verification requires OpenSSL 3. The recorder needs a V4L2 device named `SteamVR` with 1920 × 1080 RGB3 frames. Some Linux x64 and i686 PCs lack this source.
 
 [Build and sign ARM64, x64 and i686 packages](docs/RELEASES.md) · [Third-party notices](NOTICE.md)
+
+---
+
+<p align="center">
+  <img src="docs/ai-en.svg" alt="Developed with AI assistance">
+</p>

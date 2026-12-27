@@ -1,8 +1,10 @@
-# FrameORec
+# <img src="recorder/ui/icon.png" width="36" height="36" alt=""> FrameORec
 
-**Русский** · [English](README.en.md) · [Выпуски и сборка пакетов](docs/RELEASES.md)
+**Русский** · [English](README.en.md) · [Последний выпуск](https://github.com/alferiko/FrameORec/releases/latest) · [История версий и сборка](docs/RELEASES.md)
 
-Запись видео из SteamVR на Steam Frame. Нажмите **Начать запись** на запястье, включайте и выключайте микрофон во время игры и следите за свободным местом. В меню Steam можно изменить качество, папку и положение панели. Интерфейс поддерживает русский, английский и немецкий.
+**Записывайте VR-игры на Steam Frame прямо с запястья.** FrameORec записывает на шлеме весь кадр зеркала SteamVR со звуком игры. С панели на руке можно начать и остановить запись, включить микрофон и проверить свободное место. Интерфейс доступен на русском, английском и немецком.
+
+**Скачать** · [Установщик для Steam Frame с ПК на Windows](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip) · [Пакет для Steam Frame ARM64](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz)
 
 <p align="center">
   <img src="docs/wrist-active.png" width="460" alt="Панель на запястье во время записи. Таймер, нагрузка и температура процессора, свободное место, Стоп и микрофон">
@@ -13,7 +15,7 @@
 ### С компьютера Windows
 
 1. Разбудите шлем, запустите SteamVR и завершите текущую запись. Для установки с ПК нужен доступ к шлему по SSH и клиент OpenSSH в Windows.
-2. Запустите **`releases\Install.cmd`**. Если у вас архив `FrameORec-Install-from-Windows.zip`, распакуйте его целиком и запустите **`Install.cmd`** из распакованной папки.
+2. [Скачайте ZIP для Windows](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-Install-from-Windows.zip), распакуйте архив целиком и запустите **`Install.cmd`** из распакованной папки.
 3. Нажмите Enter для `steamos@frame` или введите адрес вида `steamos@192.0.2.10`, заменив IP на адрес своего шлема. Подойдёт и сохранённый псевдоним SSH.
 4. После установки перезапустите SteamVR и откройте **Steam → FrameORec**. Значок приложения — белая F с красной точкой.
 
@@ -21,7 +23,7 @@
 
 ### Прямо на шлеме
 
-Скопируйте `FrameORec-SteamFrame-arm64.pyz` на шлем, запустите SteamVR и выполните в папке с пакетом следующую команду.
+Скачайте [FrameORec-SteamFrame-arm64.pyz](https://github.com/alferiko/FrameORec/releases/latest/download/FrameORec-SteamFrame-arm64.pyz) на шлем, запустите SteamVR и выполните в папке с пакетом следующую команду.
 
 ```sh
 python3 FrameORec-SteamFrame-arm64.pyz
@@ -29,7 +31,7 @@ python3 FrameORec-SteamFrame-arm64.pyz
 
 Перезапустите SteamVR. Для установки без регистрации добавьте `--no-register`. Если SteamVR был недоступен, после запуска повторите регистрацию командой `~/.local/share/FrameORec/frameorec --autostart on`.
 
-> Готовые файлы версии **0.3.4** находятся в `releases/v0.3.4/`. Это отдельная ветка того же репозитория. Если у вас только исходники `main`, [подключите ветку с пакетами](docs/RELEASES.md) или соберите приложение ниже.
+[Пакеты для Linux x64 и i686](https://github.com/alferiko/FrameORec/releases/latest) требуют совместимого зеркала SteamVR через V4L2. В [инструкции](docs/RELEASES.md) описаны проверка пакетов и установка без сети.
 
 ## Первая запись
 
@@ -56,15 +58,17 @@ python3 FrameORec-SteamFrame-arm64.pyz
 
 ## Обновление и удаление
 
-- **С ПК** запустите `Install.cmd` из нового выпуска. Установка сохраняет язык и калибровку в `~/.config/FrameORec`. Видео остаются в выбранной папке.
-- **Из локального канала** откройте папку `releases` на самом шлеме или подключите её как сетевой диск. Если пакет запущен прямо из полной структуры `releases/vX.Y.Z/`, установщик запомнит её. Иначе укажите доступный на шлеме путь командами ниже.
-- **Один отдельный пакет** работает автономно. До подключения источника сетевые проверки отключены. При заданном источнике программа проверяет обновления в фоне при запуске, максимум раз в сутки. Проверяются подпись Ed25519, SHA-256, архитектура и самотест. Новая версия вступает в силу при следующем запуске. Активная запись продолжает использовать свою версию.
+При первой установке из [GitHub Releases](https://github.com/alferiko/FrameORec/releases/latest) программа проверяет обновления в фоне при запуске, не чаще раза в сутки. Перед установкой проверяются подпись Ed25519, SHA-256 и архитектура, затем запускается самотест. Новая версия заработает при следующем запуске. Видео и настройки остаются на устройстве.
+
+При переустановке выбранный источник сохраняется. Чтобы перейти с локальной сборки на GitHub или проверить обновления сразу, выполните команды на шлеме.
 
 ```sh
 app="$HOME/.local/share/FrameORec/frameorec"
-"$app" --source /путь/к/releases
+"$app" --source alferiko/FrameORec
 "$app" --update
 ```
+
+Обновиться можно и через `Install.cmd` из нового ZIP. Язык и посадка сохраняются в `~/.config/FrameORec`. Для [локальных обновлений](docs/RELEASES.md) можно указать папку, доступную шлему.
 
 | Действие | Команда после определения `app` |
 | --- | --- |
@@ -91,3 +95,9 @@ build/native/frameorec --self-test
 Для работы нужны Python 3.9+, libyuv, FFmpeg с PulseAudio, AAC, libx264, протоколом `fd` и фильтром `setts`, FFprobe, `pactl` и `parec`. Для Iris требуются `qcom-iris-encoder`, `v4l2-ctl` и `stdbuf`. Для обновлений нужен OpenSSL 3. Запись требует V4L2-источник `SteamVR` с RGB3 1920 × 1080. На ПК Linux x64 и i686 этот источник доступен не всегда.
 
 [Инструкция для сборки ARM64, x64, i686 и подписания выпусков](docs/RELEASES.md) · [Сведения о сторонних компонентах](NOTICE.md)
+
+---
+
+<p align="center">
+  <img src="docs/ai-ru.svg" alt="При разработке использовался ИИ">
+</p>

@@ -119,7 +119,7 @@ if __name__ == "__main__":
     ap.add_argument("--stage", type=Path, default=PROJECT / "build/stage")
     ap.add_argument("--output", type=Path, default=PROJECT / "releases")
     ap.add_argument("--arch", nargs="+", choices=list(NAMES), default=list(NAMES))
-    ap.add_argument("--repository", default="off", help="Optional future GitHub OWNER/REPO")
+    ap.add_argument("--repository", default="off", help="GitHub OWNER/REPO for updates on new installations")
     args = ap.parse_args()
     require(PROJECT not in args.key.resolve().parents, "Keep private keys outside the repository")
     publish(args.stage, args.output, (PROJECT / "VERSION").read_text().strip(),

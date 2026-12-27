@@ -1,6 +1,12 @@
 # Выпуски FrameORec · FrameORec releases
 
-[Русский README](../README.md) · [English README](../README.en.md)
+[Русский README](../README.md) · [English README](../README.en.md) · [GitHub Releases](https://github.com/alferiko/FrameORec/releases/latest)
+
+## 0.3.5
+
+Первый публичный выпуск. Новые установки из GitHub Releases проверяют обновления в `alferiko/FrameORec`. Существующие установки сохраняют выбранный источник. Для обновления с локальной версии используйте команды из [README](../README.md).
+
+First public release. New installations from GitHub Releases check `alferiko/FrameORec` for updates. Existing installations keep their selected source. To switch from a local version, follow the [README](../README.en.md).
 
 ## 0.3.4
 
@@ -34,7 +40,7 @@ First standalone FrameORec release. Includes the SteamVR dashboard, wrist contro
 
 ## Пакеты · Packages
 
-| Файл в `releases/v0.3.4` · Release file | Применение · Use |
+| Файл в `releases/v0.3.5` · Release file | Применение · Use |
 | --- | --- |
 | `FrameORec-Install-from-Windows.zip` | Распакуйте и запустите `Install.cmd` на ПК · Extract and run `Install.cmd` on the PC |
 | `FrameORec-SteamFrame-arm64.pyz` | Steam Frame, Linux ARM64 |
@@ -43,14 +49,14 @@ First standalone FrameORec release. Includes the SteamVR dashboard, wrist contro
 | `latest.json`, `latest.sig` | Метаданные выпуска и подпись Ed25519 · Release metadata and Ed25519 signature |
 | `SHA256SUMS` | Контрольные суммы · File checksums |
 
-## Локальный репозиторий · Local repository
+## Исходники и установщики · Source and installers
 
-Ветка `main` содержит исходники. Тег `v0.3.4` указывает на их точную версию. Ветка `releases` хранит установщики, по папке на выпуск, и указатель на последнюю версию. Если папка `releases` уже есть рядом с README, повторно подключать её не нужно. Для восстановления из полного файла Git bundle выполните команды ниже.
+Ветка `main` содержит исходники. Тег `v0.3.5` указывает на их точную версию. Ветка `releases` хранит установщики, по папке на выпуск, и указатель на последнюю версию. Если папка `releases` уже есть рядом с README, повторно подключать её не нужно. Чтобы скачать обе ветки, выполните команды ниже. Для обычной установки достаточно [скачать пакет](https://github.com/alferiko/FrameORec/releases/latest).
 
-The `main` branch holds source code. Tag `v0.3.4` identifies the source used for this release. The separate `releases` branch contains installers, versioned directories and the current index. Skip this step if `releases` is already checked out next to the README. To restore from the complete Git bundle, run the following.
+The `main` branch holds source code. Tag `v0.3.5` identifies the source used for this release. The separate `releases` branch contains installers, versioned directories and the current index. Skip this step if `releases` is already checked out next to the README. Use the commands below to get both branches. To install the app, just [download a package](https://github.com/alferiko/FrameORec/releases/latest).
 
 ```sh
-git clone -b main FrameORec-0.3.4.bundle FrameORec
+git clone https://github.com/alferiko/FrameORec.git FrameORec
 cd FrameORec
 git worktree add -b releases releases origin/releases
 ```
@@ -71,12 +77,12 @@ To check the first package on Linux, run these commands from the source checkout
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey packaging/release.pub -rawin \
-  -in releases/v0.3.4/latest.json -sigfile releases/v0.3.4/latest.sig
-(cd releases/v0.3.4 && sha256sum -c SHA256SUMS)
+  -in releases/v0.3.5/latest.json -sigfile releases/v0.3.5/latest.sig
+(cd releases/v0.3.5 && sha256sum -c SHA256SUMS)
 python3 - <<'PY'
 import hashlib, json
 from pathlib import Path
-folder = Path("releases/v0.3.4")
+folder = Path("releases/v0.3.5")
 for item in json.loads((folder / "latest.json").read_bytes())["packages"].values():
     data = (folder / item["name"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != item["sha256"]:
@@ -126,8 +132,8 @@ python3 packaging/release.py --key "$HOME/.config/FrameORec/release-ed25519.pem"
 
 To create one package, add `--arch arm64 --output build/arm-only`. Commit source changes on `main` and release files in the `releases` worktree. Tag the source commit `vX.Y.Z`. The packager performs no publication.
 
-## GitHub Releases · По желанию / Optional
+## GitHub Releases
 
-Для будущего публичного канала добавьте при упаковке `--repository OWNER/REPO`. В выпуск с тегом `vX.Y.Z` загрузите содержимое соответствующего каталога версии отдельными файлами с исходными именами. На существующей установке выберите `frameorec --source OWNER/REPO` только после публикации. Для локального режима укажите путь или `off`. Записи и настройки не отправляются.
+Для официального канала при упаковке добавьте `--repository alferiko/FrameORec`. Для своего выпуска укажите свой `OWNER/REPO`. В выпуск с тегом `vX.Y.Z` загрузите содержимое соответствующего каталога версии отдельными файлами с исходными именами. На существующей установке выберите `frameorec --source OWNER/REPO` только после публикации. Для локального режима укажите путь или `off`. Записи и настройки не отправляются.
 
-For a future public channel, pass `--repository OWNER/REPO` at packaging time. Attach each file from the version directory to the corresponding `vX.Y.Z` release without renaming it. After publication, existing installations can opt in using `frameorec --source OWNER/REPO`. For local use, select a directory or `off`. Recordings and preferences are never uploaded.
+For the official channel, pass `--repository alferiko/FrameORec` at packaging time. Use your own `OWNER/REPO` for a fork. Attach each file from the version directory to the corresponding `vX.Y.Z` release without renaming it. After publication, existing installations can opt in using `frameorec --source OWNER/REPO`. For local use, select a directory or `off`. Recordings and preferences are never uploaded.
