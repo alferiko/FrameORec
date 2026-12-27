@@ -61,7 +61,7 @@ public:
 };
 enum class Page { home, video, storage, fit };
 enum Id { none, home, video, storage, fit, record, microphone, wrist, folder, parent, choose,
-          previous, next, userHome, media, downloads, entry=20, resolution=30, frequency=40,
+          previous, next, userHome, media, downloads, qualityShortcut, entry=20, resolution=30, frequency=40,
           quality=50, codec=60, keyframe=70, cores=80, format=90, discord=100, language=110 };
 struct Zone {
     int id, x, y, w, h;

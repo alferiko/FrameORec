@@ -269,7 +269,7 @@ void homePage(Canvas& c,App& app){
     c.label(620,348,ui::folder(lang),18,sub);
     c.label(620,383,a.directory.filename().empty()?"/":a.directory.filename().string(),20,ink,0,251);
     if(!s.busy()){c.line(896,360,903,367,blue);c.line(903,367,896,374,blue);}
-    c.rect(video,548,430,384,86,card);
+    c.rect(qualityShortcut,548,430,384,86,card);
     c.label(570,454,ui::quality(lang),16,sub);
     const char* names[]={ui::lowest(lang),ui::low(lang),ui::medium(lang),ui::high(lang)};
     c.label(570,486,names[a.quality],22);

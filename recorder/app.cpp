@@ -188,6 +188,7 @@ void App::action(int id) {
     if (!id) return;
     refresh();
     if (id>=home && id<=fit) { navigate(Page(id-home)); return; }
+    if (id==qualityShortcut) { navigate(Page::video); return; }
     if (id==record) { session.toggle(settings,state); return; }
     const bool switching=id>=language && id<language+int(ui::languages.size());
     if (state.busy() && id!=microphone && id!=wrist && !switching) return;

@@ -1,6 +1,7 @@
 #include "rec.hpp"
 #include "texture.hpp"
 #include "overlay_layout.hpp"
+#include <algorithm>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -89,6 +90,29 @@ int test(){
     require(app.settings.language==Language::ru && app.settings.quality==3 && !app.settings.mp4);
     Image d(dashW,dashH),w(wristW,wristH);
     dashboard(app,d);wristPanel(app,w);
+    {
+        // Moving the SteamVR ray must only repaint the control under it.
+        Image idle=d;
+        const auto controls=app.zones;
+        vr::VREvent_t event{};
+        event.eventType=vr::VREvent_MouseMove;
+        for(const auto& z:controls) {
+            event.data.mouse.x=z.x+z.w/2;
+            event.data.mouse.y=dashH-(z.y+z.h/2);
+            app.pointer(false,event,{});
+            require(app.hover==z.id && app.page==Page::home);
+            dashboard(app,d);
+            require(d.rgba!=idle.rgba);
+            // Restore the target and compare the entire remaining panel.
+            for(int y=z.y;y<z.y+z.h;++y)
+                std::copy_n(idle.pixel(z.x,y),4*z.w,d.pixel(z.x,y));
+            if(d.rgba!=idle.rgba)
+                throw std::runtime_error("Hover changed pixels outside control "+std::to_string(z.id));
+        }
+        event.eventType=vr::VREvent_FocusLeave;
+        app.pointer(false,event,{});
+        require(app.hover==none);
+    }
     require(app.hit(false,265,448)==record && app.hit(true,100,178)==record && app.hit(true,383,182)==microphone);
     require(!app.settings.mic && app.settings.wrist);
     const auto args=app.settings.arguments();
@@ -153,6 +177,12 @@ int test(){
     app.browser.visit(dir);
     app.action(entry);app.action(choose);
     require(Settings::load(app.config).directory==folder);
+    dashboard(app,d);
+    click(app,740,472);require(app.page==Page::video);
+    dashboard(app,d);
+    click(app,591,110);require(app.page==Page::storage && app.browser.current==folder);
+    app.navigate(Page::home);dashboard(app,d);
+    click(app,740,368);require(app.page==Page::storage && app.browser.current==folder);
     app.action(fit);dashboard(app,d);
     auto before=capture_fit(app.pose);
     click(app,521,312);
