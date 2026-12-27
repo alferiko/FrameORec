@@ -29,7 +29,7 @@ python3 FrameORec-SteamFrame-arm64.pyz
 
 Restart SteamVR. Add `--no-register` to install without registering the overlay. If SteamVR was unavailable, start it and retry registration with `~/.local/share/FrameORec/frameorec --autostart on`.
 
-> Version **0.3.2** is in `releases/v0.3.2/` on a separate branch of this repository. If you only have `main`, [check out the release branch](docs/RELEASES.md) or build from source below.
+> Version **0.3.3** is in `releases/v0.3.3/` on a separate branch of this repository. If you only have `main`, [check out the release branch](docs/RELEASES.md) or build from source below.
 
 ## First recording
 
@@ -50,7 +50,7 @@ Recording always starts manually. Hiding the wrist panel keeps recording active.
 | Audio | System output and optional microphone, AAC at 48 kHz |
 | Files | MKV and an additional MP4 by default. Optional local Discord copy targeting 20, 50, 100 or 200 MB |
 
-**Capture area.** FrameORec records the full SteamVR mirror. On the tested Steam Frame it is a 16∶9 image. The larger REC indicator appears in both eyes 31° above center, above the tested mirror boundary. Changes in field of view can move the boundary. Menus and the wrist panel can appear inside the recorded area. FrameORec does not open headset cameras.
+**Capture area.** FrameORec records the full SteamVR mirror. On the tested Steam Frame it is a 16∶9 image. The REC indicator appears in both eyes 28.4° above center, above the tested mirror boundary. Changes in field of view can move the boundary. Menus and the wrist panel can appear inside the recorded area. FrameORec does not open headset cameras.
 
 **Storage.** The MP4 needs roughly as much additional space as the MKV. Choose **MKV only** to save space. Recording stops with a 256 MiB reserve. Check for a recoverable MKV after interruption. Cancelling before REC removes the aborted output.
 

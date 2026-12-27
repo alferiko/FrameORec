@@ -77,8 +77,8 @@ int test(){
     const auto& m=indicatorPose.m;
     const float center=m[1][3]/(-m[2][3]);
     const float bottom=(m[1][3]-halfHeight*m[1][1])/(-m[2][3]+halfHeight*m[2][1]);
-    require(indicatorWidth>.153f && indicatorWidth<.155f);
-    require(center>.599f && center<.601f && bottom>.55f);
+    require(indicatorWidth>.114f && indicatorWidth<.116f);
+    require(center>.539f && center<.541f && bottom>.51f);
     const auto dir=fs::temp_directory_path()/("frameorec-"+std::to_string(getpid())+"-"+std::to_string(Clock::now().time_since_epoch().count()));
     require(fs::create_directory(dir));
     App app(dir,false);

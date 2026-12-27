@@ -5,9 +5,9 @@
 namespace rec {
 // Measured against the 1920 x 1080 Frame mirror at this size and tilt.
 // Keep both eyes enabled. ProtectedContent alone does not hide an overlay.
-inline constexpr float indicatorWidth = .154f;
+inline constexpr float indicatorWidth = .115f;
 inline constexpr vr::HmdMatrix34_t indicatorPose{{
-    {1,0,0,.10f}, {0,.857493f,-.514496f,.60f}, {0,.514496f,.857493f,-1}
+    {1,0,0,.10f}, {0,.879905f,-.475149f,.54f}, {0,.475149f,.879905f,-1}
 }};
 
 // Suppress brief tracking or visibility gaps. Hiding explicitly is immediate.
