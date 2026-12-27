@@ -1,5 +1,6 @@
 #include "rec.hpp"
 #include "texture.hpp"
+#include "overlay_layout.hpp"
 #include <csignal>
 #include <iostream>
 #include <stdexcept>
@@ -10,6 +11,7 @@ namespace {
 using namespace std::chrono_literals;
 volatile std::sig_atomic_t quitting=0;
 void stop(int) {quitting=1;}
+using Target=OverlayTextures::Target;
 using Handle=vr::VROverlayHandle_t;
 constexpr auto invalid=vr::k_unTrackedDeviceIndexInvalid;
 
@@ -52,12 +54,9 @@ public:
             }
         }
         check(api.SetOverlaySortOrder(lamp,100));
-        check(api.SetOverlayWidthInMeters(lamp,.115f));
+        check(api.SetOverlayWidthInMeters(lamp,indicatorWidth));
         check(api.SetOverlayFlag(lamp,vr::VROverlayFlags_ProtectedContent,true));
-        // On Frame the 16:9 SteamVR mirror includes even protected overlays.
-        // Place REC in the upper peripheral band of the HMD above that frustum.
-        vr::HmdMatrix34_t t{{{1,0,0,.15f},{0,.753f,-.658f,.875f},{0,.658f,.753f,-1}}};
-        check(api.SetOverlayTransformTrackedDeviceRelative(lamp,vr::k_unTrackedDeviceIndex_Hmd,&t));
+        check(api.SetOverlayTransformTrackedDeviceRelative(lamp,vr::k_unTrackedDeviceIndex_Hmd,&indicatorPose));
     }
 };
 class Pointer {
@@ -109,15 +108,16 @@ public:
 };
 }
 
-int run(App& app,DashboardTexture& texture) {
+int run(App& app,OverlayTextures& texture) {
     std::signal(SIGINT,stop);std::signal(SIGTERM,stop);
     auto& sys=*vr::VRSystem();
     auto& api=*vr::VROverlay();
     Overlays ui(api);ui.create();
     Image panel(dashW,dashH), wrist(wristW,wristH), lamp(150,56);
     indicator(lamp);
-    bool lampOn=false, lampUploaded=false, tabOn=false, onHand=false;
+    bool lampOn=false, lampUploaded=false, tabOn=false, onHand=false, placeWrist=true;
     Clock::time_point lastTabVisible{};
+    WristVisibility wristVisibility;
     ForearmIK solver;
     Meters meters;
     Pointer pointer;
@@ -140,7 +140,7 @@ int run(App& app,DashboardTexture& texture) {
         if(tuning) lastTabVisible=now;
         if(tuning && !tabOn){
             tabOn=true;app.dirty=true;nextPaint={};
-            texture.reopen(api,ui.tab);
+            texture.reopen(Target::dashboard,api,ui.tab);
         } else if(!tuning && tabOn && now-lastTabVisible>150ms){
             // A transient visibility miss must not discard unsaved calibration.
             tabOn=false;app.closePage();
@@ -153,7 +153,7 @@ int run(App& app,DashboardTexture& texture) {
             if(id!=wearer) {
                 wearer=id;
                 if(onHand)ui.check(api.HideOverlay(ui.wrist));
-                onHand=false;solver.reset();pointer.reset(app);
+                wristVisibility={};onHand=false;solver.reset();pointer.reset(app);
                 if(id!=invalid){
                     char name[256]{};
                     sys.GetStringTrackedDeviceProperty(id,vr::Prop_ControllerType_String,name,sizeof(name));
@@ -181,7 +181,7 @@ int run(App& app,DashboardTexture& texture) {
         for(auto h:{ui.tab,ui.wrist,ui.lamp,ui.iconHandle()}){
             while(api.PollNextOverlayEvent(h,&event,sizeof(event))){
                 if(event.eventType==vr::VREvent_Quit){sys.AcknowledgeQuit_Exiting();return 0;}
-                if((h==ui.tab&&tuning)||(h==ui.wrist&&dash&&onHand))
+                if((h==ui.tab&&tuning)||(h==ui.wrist&&dash&&onHand&&tracked))
                     app.pointer(h==ui.wrist,event,solver.straight());
             }
         }
@@ -194,22 +194,26 @@ int run(App& app,DashboardTexture& texture) {
             ui.check(api.SetOverlayWidthInMeters(ui.wrist,fit[Width]*.001f));
         }
         const bool move=changed||bend.differs(previous);
-        if(move){local=bend.apply(base);previous=bend;}
-        const bool visible=tracked && (app.settings.wrist||app.page==Page::fit)
-                           && (tuning||in_view(local,hand,head,onHand));
+        if(move){local=bend.apply(base);previous=bend;placeWrist=true;}
+        const bool seen=tracked && (tuning||in_view(local,hand,head,onHand));
+        const bool visible=wristVisibility.update(app.settings.wrist||app.page==Page::fit,seen,now);
         if((visible||tuning)&&now>=nextMeter) {
             State reading;
             meters.update(reading,app.settings.directory);
             app.updateReadings(reading.cpu,reading.temp,reading.gb);
             nextMeter=now+1s;
         }
-        if(visible && (!onHand||move))
+        if(visible && seen && (!onHand||placeWrist)) {
             ui.check(api.SetOverlayTransformTrackedDeviceRelative(ui.wrist,wearer,&local));
-        if(!dash && visible && valid(other))
+            placeWrist=false;
+        }
+        if(!dash && visible && seen && valid(other))
             pointer.move(app,sys,api,ui.wrist,other,poses[other].mDeviceToAbsoluteTracking);
         else if(!dash || !visible) pointer.reset(app);
         if(visible && (!onHand||(app.wristDirty&&now>=nextWrist))) {
-            wristPanel(app,wrist);ui.paint(ui.wrist,wrist);
+            if(!onHand) texture.reopen(Target::wrist,api,ui.wrist);
+            wristPanel(app,wrist);
+            ui.check(texture.submit(Target::wrist,api,ui.wrist,wrist));
             app.wristDirty=false;nextWrist=now+65ms;
         }
         if(visible!=onHand) {
@@ -218,7 +222,7 @@ int run(App& app,DashboardTexture& texture) {
         }
         if(tuning&&app.dirty&&now>=nextPaint) {
             dashboard(app,panel);
-            ui.check(texture.submit(api,ui.tab,panel));
+            ui.check(texture.submit(Target::dashboard,api,ui.tab,panel));
             app.dirty=false;nextPaint=now+85ms;
         }
         if(lampOn!=app.state.active()) {

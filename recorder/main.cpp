@@ -1,5 +1,6 @@
 #include "rec.hpp"
 #include "texture.hpp"
+#include "overlay_layout.hpp"
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -61,6 +62,23 @@ void preview(const fs::path& out,Language lang){
 }
 int test(){
     auto require=[](bool ok){if(!ok)throw std::runtime_error("Recorder self-test failed");};
+    WristVisibility visibility;
+    const auto now=Clock::now();
+    require(!visibility.update(true,false,now));
+    require(visibility.update(true,true,now));
+    require(visibility.update(true,false,now+90ms));
+    require(!visibility.update(true,false,now+120ms));
+    require(visibility.update(true,true,now+150ms));
+    require(!visibility.update(false,true,now+160ms));
+    require(!visibility.update(true,false,now+170ms));
+    // Test angular placement and the lower edge with the same aspect as the REC image.
+    // Exact equality on decimal floats is unreliable on the i686 x87 backend.
+    const float halfHeight=indicatorWidth*28.f/150.f;
+    const auto& m=indicatorPose.m;
+    const float center=m[1][3]/(-m[2][3]);
+    const float bottom=(m[1][3]-halfHeight*m[1][1])/(-m[2][3]+halfHeight*m[2][1]);
+    require(indicatorWidth>.153f && indicatorWidth<.155f);
+    require(center>.599f && center<.601f && bottom>.55f);
     const auto dir=fs::temp_directory_path()/("frameorec-"+std::to_string(getpid())+"-"+std::to_string(Clock::now().time_since_epoch().count()));
     require(fs::create_directory(dir));
     App app(dir,false);
@@ -194,7 +212,7 @@ int main(int argc,char** argv) try {
         return cmd=="--help"?0:1;
     }
     // OpenVR may retain Vulkan handles until VR_Shutdown returns.
-    DashboardTexture texture;
+    OverlayTextures texture;
     vr::EVRInitError error{};
     if(!vr::VR_Init(&error,autostart?vr::VRApplication_Background:vr::VRApplication_Overlay))
         throw std::runtime_error(vr::VR_GetVRInitErrorAsEnglishDescription(error));

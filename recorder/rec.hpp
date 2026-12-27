@@ -101,6 +101,6 @@ void dashboard(App& app,Image& image);
 void wristPanel(App& app,Image& image);
 void indicator(Image& image);
 void snapshot(const fs::path&, const Image&);
-class DashboardTexture;
-int run(App&,DashboardTexture&);
+class OverlayTextures;
+int run(App&,OverlayTextures&);
 }

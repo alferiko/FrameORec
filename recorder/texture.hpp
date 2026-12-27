@@ -5,17 +5,23 @@
 
 namespace rec {
 // OpenVR borrows Vulkan resources. The owner must outlive VR_Shutdown.
-class DashboardTexture {
+class OverlayTextures {
     struct Gpu;
     std::unique_ptr<Gpu> gpu;
     std::string appName;
-    bool compatibility=false;
-    std::vector<std::uint8_t> previous;
+    struct Panel {
+        bool compatibility=false;
+        std::vector<std::uint8_t> previous;
+    };
+    Panel panels[2];
 public:
-    explicit DashboardTexture(const char* name = "FrameORec");
-    ~DashboardTexture();
-    bool usesVulkan() const { return gpu && !compatibility; }
-    void reopen(vr::IVROverlay& api,vr::VROverlayHandle_t tab);
-    vr::EVROverlayError submit(vr::IVROverlay& api,vr::VROverlayHandle_t tab,const foc::Image& image);
+    enum class Target { dashboard, wrist };
+    explicit OverlayTextures(const char* name = "FrameORec");
+    ~OverlayTextures();
+    bool usesVulkan(Target target) const { return gpu && !panels[unsigned(target)].compatibility
+        && !panels[unsigned(target)].previous.empty(); }
+    void reopen(Target target,vr::IVROverlay& api,vr::VROverlayHandle_t handle);
+    vr::EVROverlayError submit(Target target,vr::IVROverlay& api,vr::VROverlayHandle_t handle,
+                              const foc::Image& image);
 };
 }
