@@ -1,0 +1,12 @@
+{
+  "source": "builtin",
+  "applications": [{
+    "app_key": "org.frameorec.recorder",
+    "launch_type": "binary",
+    "binary_path_linux_arm": "frameorec",
+    "binary_path_linux": "frameorec",
+    "arguments": "--left",
+    "is_dashboard_overlay": true,
+    "strings": {"en_us": {"name": "FrameORec"}}
+  }]
+}

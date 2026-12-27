@@ -1,0 +1,23 @@
+FrameORec  /  Steam Frame
+
+RU
+1. Распакуйте ZIP, запустите SteamVR и завершите текущую запись.
+2. Запустите Install.cmd на ПК. Нужен настроенный SSH-доступ к гарнитуре.
+   Нажмите Enter для steamos@frame или введите steamos@IP-адрес.
+3. Перезапустите SteamVR и откройте Steam → FrameORec.
+
+Можно установить пакет на самом шлеме из папки распакованного архива.
+python3 FrameORec-SteamFrame-arm64.pyz
+
+EN
+1. Extract the ZIP, start SteamVR and stop any current recording.
+2. Run Install.cmd on the PC. Set up SSH access to the headset first.
+   Press Enter for steamos@frame or enter steamos@IP-address.
+3. Restart SteamVR and open Steam → FrameORec.
+
+To install directly on the headset, open the extracted folder in a terminal.
+python3 FrameORec-SteamFrame-arm64.pyz
+
+Видео / Videos     ~/Videos/FrameORec
+Настройки / Settings     ~/.config/FrameORec
+Удаление / Uninstall     ~/.local/share/FrameORec/frameorec --uninstall

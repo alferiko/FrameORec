@@ -1,0 +1,16 @@
+/build*/
+/out/
+/.deps/
+/releases/
+/dist/
+CMakeUserPresets.json
+__pycache__/
+*.py[cod]
+*.pyz
+*.bundle
+*.pem
+*.key
+**/.env*
+.vscode/
+.idea/
+.DS_Store
